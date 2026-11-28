@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: #090d12; }
+body {
+  margin: 0;
+  background: #090d12;
+  color: #f3f6f8;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+input, select, textarea {
+  width: 100%; border: 1px solid #293544; background: #0c1219;
+  color: #f3f6f8; border-radius: 14px; padding: 14px 15px; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: #5ee0ad; box-shadow: 0 0 0 3px #5ee0ad18; }
+input[type="date"] { color-scheme: dark; }
+textarea { resize: vertical; min-height: 88px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.shell { width: 100%; max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: 22px 18px 110px; }
+.card { background: #111821; border: 1px solid #202b38; border-radius: 22px; }
+.muted { color: #8b9aaa; }
+.field-label { display:block; color:#aab6c3; font-size:13px; font-weight:600; margin:0 0 8px 2px; }
+.btn-primary { background:#5ee0ad; color:#07130e; border-radius:16px; padding:15px 18px; font-weight:800; min-height:54px; }
+.btn-secondary { background:#19232e; border:1px solid #293544; color:#edf3f7; border-radius:14px; padding:12px 15px; font-weight:650; }
+.btn-danger { color:#ff9d91; background:#ff786d12; border:1px solid #ff786d30; border-radius:12px; padding:9px 12px; font-size:13px; }
+.navbar {
+  position:fixed; z-index:20; bottom:0; left:50%; transform:translateX(-50%);
+  width:min(100%,560px); padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:#0d131bed; border-top:1px solid #202b38; backdrop-filter:blur(18px);
+  display:grid; grid-template-columns:repeat(4,1fr); gap:4px;
+}
+.nav-link { display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 3px; color:#7f8d9c; font-size:11px; font-weight:650; text-decoration:none; border-radius:12px; }
+.nav-link.active { color:#5ee0ad; background:#5ee0ad12; }
+.amount { font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+.pill { border-radius:999px; padding:5px 9px; font-size:11px; font-weight:750; }
+@media (min-width: 640px) { .shell { padding-top:32px; } }
