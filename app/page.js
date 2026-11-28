@@ -14,7 +14,7 @@ export default function HomePage() {
   const cash = earnings.filter(e=>e.mode==="Cash").reduce((s,e)=>s+Number(e.amount),0);
   const expenses = todays.filter(e=>e.type==="expense").reduce((s,e)=>s+Number(e.amount),0);
   const pending = entries.filter(e=>e.type==="borrow").reduce((sum,loan)=>sum+Math.max(0,Number(loan.amount)-repayments.filter(r=>r.loanId===loan.id).reduce((paid,r)=>paid+Number(r.amount),0)),0);
-  const repayments = entries.filter(e=>e.type==="borrow").reduce((sum,loan)=>sum,0);
+  const repayments = entries.filter((e)=>e.type === "borrow").reduce((sum, loan)=>sum, 0);
   const net = total-expenses;
   return <>
     <header className="mb-7 flex items-start justify-between"><div><p className="text-sm muted">Your daily money tracker</p><h1 className="mt-1 text-3xl font-black tracking-tight">Captain Ledger</h1><p className="mt-1 text-sm muted">{new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</p></div><span className="rounded-2xl border border-mint/20 bg-mint/10 px-3 py-2 text-xl">🛵</span></header>
